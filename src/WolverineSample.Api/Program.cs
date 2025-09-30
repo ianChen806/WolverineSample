@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Wolverine;
 using WolverineSample.Api.Data;
 using WolverineSample.Api.Models;
 
@@ -13,10 +14,15 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseInMemoryDatabase("TodoDb");
 });
 
-builder.Services.AddMediatR(cfg =>
+builder.UseWolverine(options =>
 {
-    cfg.RegisterServicesFromAssembly(typeof(Program).Assembly);
+    options.Durability.Mode = DurabilityMode.MediatorOnly;
 });
+
+// builder.Services.AddMediatR(cfg =>
+// {
+//     cfg.RegisterServicesFromAssembly(typeof(Program).Assembly);
+// });
 
 var app = builder.Build();
 AddSeedData(app);
@@ -80,5 +86,4 @@ void AddSeedData(WebApplication webApplication)
 
 // Make the implicit Program class public so test projects can access it
 public partial class Program
-{
-}
+{}

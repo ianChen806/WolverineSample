@@ -1,12 +1,10 @@
-using MediatR;
-using Microsoft.EntityFrameworkCore;
 using WolverineSample.Api.Data;
 using WolverineSample.Api.Features.Todos.Commands;
 using WolverineSample.Api.Models;
 
 namespace WolverineSample.Api.Features.Todos.Handlers;
 
-public class UpdateTodoCommandHandler : IRequestHandler<UpdateTodoCommand, TodoItem?>
+public class UpdateTodoCommandHandler
 {
     private readonly AppDbContext _context;
 

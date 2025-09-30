@@ -1,10 +1,9 @@
-using MediatR;
 using WolverineSample.Api.Data;
 using WolverineSample.Api.Features.Todos.Commands;
 
 namespace WolverineSample.Api.Features.Todos.Handlers;
 
-public class DeleteTodoCommandHandler : IRequestHandler<DeleteTodoCommand, bool>
+public class DeleteTodoCommandHandler
 {
     private readonly AppDbContext _context;
 

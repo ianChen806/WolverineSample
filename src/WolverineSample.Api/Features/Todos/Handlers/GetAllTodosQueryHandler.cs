@@ -1,4 +1,3 @@
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WolverineSample.Api.Data;
 using WolverineSample.Api.Features.Todos.Queries;
@@ -6,7 +5,7 @@ using WolverineSample.Api.Models;
 
 namespace WolverineSample.Api.Features.Todos.Handlers;
 
-public class GetAllTodosQueryHandler : IRequestHandler<GetAllTodosQuery, List<TodoItem>>
+public class GetAllTodosQueryHandler
 {
     private readonly AppDbContext _context;
 

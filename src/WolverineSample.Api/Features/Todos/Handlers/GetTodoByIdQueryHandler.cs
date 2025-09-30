@@ -1,11 +1,10 @@
-using MediatR;
 using WolverineSample.Api.Data;
 using WolverineSample.Api.Features.Todos.Queries;
 using WolverineSample.Api.Models;
 
 namespace WolverineSample.Api.Features.Todos.Handlers;
 
-public class GetTodoByIdQueryHandler : IRequestHandler<GetTodoByIdQuery, TodoItem?>
+public class GetTodoByIdQueryHandler
 {
     private readonly AppDbContext _context;
 

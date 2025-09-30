@@ -1,11 +1,10 @@
-using MediatR;
 using WolverineSample.Api.Data;
 using WolverineSample.Api.Features.Todos.Commands;
 using WolverineSample.Api.Models;
 
 namespace WolverineSample.Api.Features.Todos.Handlers;
 
-public class CreateTodoCommandHandler : IRequestHandler<CreateTodoCommand, TodoItem>
+public class CreateTodoCommandHandler
 {
     private readonly AppDbContext _context;
 
